@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arène</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Arena.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+</head>
+<body>
+
+  <div id="rotate-warning">
+  <div class="warning-content">
+    🔄 Veuillez tourner votre appareil en mode paysage pour jouer !
+  </div>
+</div>
+
+
+  <!-- Zone Timer -->
+<div class="timer-container">
+  <div class="timer-icon">⏳</div>
+  <span id="game-timer">09:00</span>
+</div>
+
+<!-- Zone Score -->
+<div class="score-container">
+  <div class="score-icon">🏆</div>
+  <span id="score-display">IA: 150 | Vous: 150</span>
+</div>
+
+<!-- Popup explicatif Score -->
+<div class="popup-overlay" id="score-popup">
+  <div class="popup-box">
+    <div class="popup-arrow score-arrow"></div>
+    <p>💡 Chaque joueur commence avec 150 points.  
+    Gagnez des points en infligeant des dégâts ou en accomplissant des actions stratégiques !</p>
+    <button id="score-popup-close">Compris</button>
+    <div class="popup-fire"></div>
+  </div>
+</div>
+
+  <!-- Musique de fond -->
+<audio id="arena-music" loop>
+  <source src="Black Mountains.mp3" type="audio/mp3">
+</audio>
+
+<!-- Arène principale -->
+<div class="arena-rect">
+  <div class="arena-inner">
+    <!-- Ligne subtile -->
+    <div class="arena-divider"></div>
+
+    <!-- Zone de dépôt IA -->
+    <div class="drop-zone ia-drop"></div>
+
+    <!-- Zone de dépôt Joueur -->
+    <div class="drop-zone player-drop"></div>
+
+    <!-- Main IA -->
+    <div class="hand ia-hand">
+      <img src="Card_8.jpg" class="card ia-card">
+      <img src="Card_7.jpg" class="card ia-card">
+      <img src="Card_6.jpg" class="card ia-card">
+      <img src="Card_5.jpg" class="card ia-card">
+    </div>
+
+    <!-- Main Joueur -->
+    <div class="hand player-hand">
+      <img src="Card_4.jpg" class="card player-card" draggable="true">
+      <img src="Card_3.jpg" class="card player-card" draggable="true">
+      <img src="Card_2.jpg" class="card player-card" draggable="true">
+      <img src="Card_1.jpg" class="card player-card" draggable="true">
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- Avatar IA (haut) -->
+<div class="avatar-container avatar-ia">
+  <span class="avatar-name">IA Mystique</span>
+  <div class="avatar-border" data-hp="30">
+    <svg class="hp-circle" width="120" height="120">
+      <circle class="hp-bg" cx="60" cy="60" r="50"/>
+      <circle class="hp-progress" cx="60" cy="60" r="50"/>
+    </svg>
+    <img src="card_artwork_4.png" alt="IA Mystique">
+  </div>
+</div>
+
+<!-- Avatar Joueur (bas) -->
+<div class="avatar-container avatar-player">
+  <div class="avatar-border" data-hp="30">
+    <svg class="hp-circle" width="120" height="120">
+      <circle class="hp-bg" cx="60" cy="60" r="50"/>
+      <circle class="hp-progress" cx="60" cy="60" r="50"/>
+    </svg>
+    <img src="AvatarVieuxPere_1.jpg" alt="Vous">
+  </div>
+  <span class="avatar-name">Vous</span>
+</div>
+
+<!-- Popup explicatif sur les cartes adverses -->
+<div class="popup-overlay" id="ia-popup">
+  <div class="popup-box">
+    <p>💡 Vous ne pouvez ni voir ni interagir avec les cartes de votre adversaire.  
+    Vous ne saurez qu'il a joué qu'en voyant son dos de carte apparaître.</p>
+    <button id="ia-popup-close">Compris</button>
+    <div class="popup-fire"></div>
+  </div>
+</div>
+
+<!-- Message Déposer -->
+<div id="drop-message">Déposer ici</div>
+
+
+<!-- Popup explicatif -->
+<div class="popup-overlay" id="hp-popup">
+  <div class="popup-box">
+    <div class="popup-arrow"></div>
+    <p>💡 La barre circulaire autour de votre avatar indique vos Points de Vie (PV).  
+    Lorsqu’elle est vide, vous perdez la partie !</p>
+    <button id="popup-close">Compris</button>
+    <div class="popup-fire"></div>
+  </div>
+</div>
+
+
+  <!-- Canvas particules -->
+  <canvas id="particles"></canvas>
+
+  <script src="Arena.js"></script>
+</body>
+</html>
